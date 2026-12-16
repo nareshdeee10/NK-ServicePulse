@@ -12,9 +12,9 @@ from flask import (
 )
 
 app = Flask(__name__)
-app.secret_key = "samsung-oneui-service-portal-secret-key"
+app.secret_key = "NK-oneui-service-portal-secret-key"
 
-DB_FILE = "samsung_modern_service.db"
+DB_FILE = "NK_modern_service.db"
 
 ADMIN_CREDENTIALS = {"admin": "admin123"}
 
@@ -26,6 +26,7 @@ PRODUCT_CATEGORIES = [
     "Laptop (Galaxy Book)",
     "Wearables & Audio (Galaxy Watch / Buds)",
     "Air Conditioner (WindFree)",
+    "Others",
 ]
 
 DEFECT_TYPES = [
@@ -113,7 +114,7 @@ def init_db():
                         "Smartphone (Galaxy S / Z / A Series)", "Galaxy S25 Ultra",
                         "IMEI358912045678901", "Display / Screen Issue", "High",
                         "Vertical green line appeared on AMOLED display after security update.",
-                        "In Progress", "Free display panel replacement approved under Samsung Care+.",
+                        "In Progress", "Free display panel replacement approved under NK Care+.",
                         "Customer", "2026-12-10 10:15:00",
                     ),
                     (
@@ -220,7 +221,7 @@ BASE_LAYOUT = """
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }} · Samsung Care Portal</title>
+  <title>{{ title }} · NK Care Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -229,9 +230,9 @@ BASE_LAYOUT = """
   <style type="text/tailwindcss">
     @theme {
       --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-      --color-samsung: #1428A0;
-      --color-samsung-bright: #0381FE;
-      --color-samsung-dark: #0B1659;
+      --color-NK: #1428A0;
+      --color-NK-bright: #0381FE;
+      --color-NK-dark: #0B1659;
     }
   </style>
 </head>
@@ -243,11 +244,11 @@ BASE_LAYOUT = """
   <aside class="w-full lg:w-72 bg-white border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col justify-between shrink-0">
     <div>
       <div class="px-6 py-6 flex items-center gap-3 border-b border-slate-100">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-samsung to-samsung-bright text-white flex items-center justify-center shadow-md shadow-blue-900/15">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-NK to-NK-bright text-white flex items-center justify-center shadow-md shadow-blue-900/15">
           <i data-lucide="shield-check" class="w-5 h-5"></i>
         </div>
         <div>
-          <div class="text-sm font-extrabold tracking-tight text-slate-900">SAMSUNG <span class="text-samsung-bright">CARE</span></div>
+          <div class="text-sm font-extrabold tracking-tight text-slate-900">NK <span class="text-NK-bright">CARE</span></div>
           <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
             {{ 'Admin Console' if session.get('role') == 'admin' else 'Customer Portal' }}
           </div>
@@ -274,7 +275,7 @@ BASE_LAYOUT = """
           {% set active = (request.endpoint == endpoint) %}
           <a href="{{ url_for(endpoint) }}"
              class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all
-                    {{ 'bg-samsung text-white shadow-md shadow-blue-900/15' if active else 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                    {{ 'bg-NK text-white shadow-md shadow-blue-900/15' if active else 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
             <i data-lucide="{{ icon }}" class="w-4 h-4"></i>
             <span>{{ label }}</span>
           </a>
@@ -284,7 +285,7 @@ BASE_LAYOUT = """
 
     <div class="p-4 border-t border-slate-100">
       <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/60">
-        <div class="w-9 h-9 rounded-xl bg-samsung/10 text-samsung font-bold text-sm flex items-center justify-center">
+        <div class="w-9 h-9 rounded-xl bg-NK/10 text-NK font-bold text-sm flex items-center justify-center">
           {% if session.get('role') == 'customer' %}
             {{ session.get('customer_name', 'C')[0] | upper }}
           {% else %}
@@ -398,7 +399,7 @@ def login():
                 session.clear()
                 session["role"] = "admin"
                 session["admin_user"] = username
-                flash("Signed in to Samsung Service Admin Console.", "success")
+                flash("Signed in to NK Service Admin Console.", "success")
                 return redirect(url_for("admin_dashboard"))
             else:
                 flash("Invalid admin username or password.", "danger")
@@ -406,7 +407,7 @@ def login():
     body = """
     <div class="min-h-screen grid lg:grid-cols-2">
       <!-- Left Brand Hero -->
-      <div class="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-samsung-dark via-samsung to-samsung-bright text-white relative overflow-hidden">
+      <div class="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-NK-dark via-NK to-NK-bright text-white relative overflow-hidden">
         <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
         <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-sky-400/20 rounded-full blur-3xl"></div>
 
@@ -414,7 +415,7 @@ def login():
           <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center">
             <i data-lucide="shield-check" class="w-6 h-6"></i>
           </div>
-          <span class="text-lg font-extrabold tracking-tight">SAMSUNG CARE+</span>
+          <span class="text-lg font-extrabold tracking-tight">NK CARE+</span>
         </div>
 
         <div class="relative z-10 max-w-md space-y-5">
@@ -468,24 +469,24 @@ def login():
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Mobile Number (Login ID)</label>
                 <input type="text" id="cust-mobile" name="mobile" maxlength="10" required placeholder="e.g. 9876543210"
-                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30 focus:border-samsung-bright">
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30 focus:border-NK-bright">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Password (Same Mobile Number)</label>
                 <input type="password" id="cust-pass" name="password" maxlength="10" required placeholder="Re-enter mobile number"
-                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30 focus:border-samsung-bright">
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30 focus:border-NK-bright">
               </div>
               <button type="submit"
-                class="w-full py-3.5 rounded-2xl bg-samsung hover:bg-samsung-dark text-white text-sm font-bold shadow-lg shadow-blue-900/20 transition">
+                class="w-full py-3.5 rounded-2xl bg-NK hover:bg-NK-dark text-white text-sm font-bold shadow-lg shadow-blue-900/20 transition">
                 Sign in as Customer
               </button>
 
               <div class="pt-4 border-t border-slate-100">
                 <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Quick Demo Fill</p>
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="fillCustomer('9876543210')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-samsung text-xs font-semibold text-slate-600 transition">Arjun (9876543210)</button>
-                  <button type="button" onclick="fillCustomer('9123456780')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-samsung text-xs font-semibold text-slate-600 transition">Priya (9123456780)</button>
-                  <button type="button" onclick="fillCustomer('9988776655')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-samsung text-xs font-semibold text-slate-600 transition">Rahul (9988776655)</button>
+                  <button type="button" onclick="fillCustomer('9876543210')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-NK text-xs font-semibold text-slate-600 transition">Arjun (9876543210)</button>
+                  <button type="button" onclick="fillCustomer('9123456780')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-NK text-xs font-semibold text-slate-600 transition">Priya (9123456780)</button>
+                  <button type="button" onclick="fillCustomer('9988776655')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-NK text-xs font-semibold text-slate-600 transition">Rahul (9988776655)</button>
                 </div>
               </div>
             </form>
@@ -496,12 +497,12 @@ def login():
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Admin Username</label>
                 <input type="text" id="admin-user" name="username" required placeholder="admin"
-                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30 focus:border-samsung-bright">
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30 focus:border-NK-bright">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
                 <input type="password" id="admin-pass" name="password" required placeholder="••••••••"
-                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30 focus:border-samsung-bright">
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30 focus:border-NK-bright">
               </div>
               <button type="submit"
                 class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-lg shadow-slate-900/20 transition">
@@ -524,7 +525,7 @@ def login():
         document.getElementById('form-customer').classList.toggle('hidden', !isCust);
         document.getElementById('form-admin').classList.toggle('hidden', isCust);
         document.getElementById('tab-customer').className = isCust
-          ? 'py-2.5 text-xs font-bold rounded-xl bg-white text-samsung shadow-sm transition-all'
+          ? 'py-2.5 text-xs font-bold rounded-xl bg-white text-NK shadow-sm transition-all'
           : 'py-2.5 text-xs font-bold rounded-xl text-slate-500 hover:text-slate-700 transition-all';
         document.getElementById('tab-admin').className = !isCust
           ? 'py-2.5 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm transition-all'
@@ -572,7 +573,7 @@ def customer_dashboard():
         <p class="text-sm text-slate-500 mt-1">Showing incidents registered under <span class="font-semibold text-slate-700">{{ mobile }}</span></p>
       </div>
       <a href="{{ url_for('customer_raise') }}"
-         class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-samsung hover:bg-samsung-dark text-white text-sm font-bold shadow-md shadow-blue-900/15 transition">
+         class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-NK hover:bg-NK-dark text-white text-sm font-bold shadow-md shadow-blue-900/15 transition">
         <i data-lucide="plus" class="w-4 h-4"></i> Raise New Incident
       </a>
     </div>
@@ -580,7 +581,7 @@ def customer_dashboard():
     <!-- KPI Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
       <div class="bg-white p-5 rounded-3xl border border-slate-200/70 shadow-sm flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-samsung flex items-center justify-center"><i data-lucide="ticket" class="w-6 h-6"></i></div>
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-NK flex items-center justify-center"><i data-lucide="ticket" class="w-6 h-6"></i></div>
         <div><div class="text-xs font-semibold text-slate-500">Total Requests</div><div class="text-2xl font-extrabold text-slate-900">{{ total }}</div></div>
       </div>
       <div class="bg-white p-5 rounded-3xl border border-slate-200/70 shadow-sm flex items-center gap-4">
@@ -599,8 +600,8 @@ def customer_dashboard():
           <i data-lucide="inbox" class="w-7 h-7"></i>
         </div>
         <h3 class="text-base font-bold text-slate-900">No service requests yet</h3>
-        <p class="text-sm text-slate-500 mt-1 mb-5">Need help with a Samsung device? Log a defect report in under a minute.</p>
-        <a href="{{ url_for('customer_raise') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-samsung text-white text-sm font-bold">Raise Incident</a>
+        <p class="text-sm text-slate-500 mt-1 mb-5">Need help with a NK device? Log a defect report in under a minute.</p>
+        <a href="{{ url_for('customer_raise') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-NK text-white text-sm font-bold">Raise Incident</a>
       </div>
     {% else %}
       <div class="space-y-5">
@@ -639,8 +640,8 @@ def customer_dashboard():
                 {% for st in STATUS_OPTIONS %}
                   {% set done = loop.index0 <= current_step %}
                   <div>
-                    <div class="h-1.5 rounded-full {{ 'bg-samsung-bright' if done else 'bg-slate-200' }}"></div>
-                    <div class="text-[11px] mt-1.5 font-semibold truncate {{ 'text-samsung' if done else 'text-slate-400' }}">{{ st }}</div>
+                    <div class="h-1.5 rounded-full {{ 'bg-NK-bright' if done else 'bg-slate-200' }}"></div>
+                    <div class="text-[11px] mt-1.5 font-semibold truncate {{ 'text-NK' if done else 'text-slate-400' }}">{{ st }}</div>
                   </div>
                 {% endfor %}
               </div>
@@ -712,30 +713,30 @@ def customer_raise():
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Product Category</label>
-            <select name="product_category" class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+            <select name="product_category" class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
               {% for cat in categories %}<option>{{ cat }}</option>{% endfor %}
             </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Model Name *</label>
             <input type="text" name="model_name" required placeholder="e.g. Galaxy S25 Ultra / QN90D TV"
-              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Serial / IMEI Number (Optional)</label>
             <input type="text" name="serial_number" placeholder="e.g. IMEI3589..."
-              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1.5">Defect Type</label>
-              <select name="defect_type" class="w-full px-3 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+              <select name="defect_type" class="w-full px-3 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
                 {% for d in defects %}<option>{{ d }}</option>{% endfor %}
               </select>
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1.5">Priority</label>
-              <select name="priority" class="w-full px-3 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+              <select name="priority" class="w-full px-3 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
                 {% for p in priorities %}<option>{{ p }}</option>{% endfor %}
               </select>
             </div>
@@ -745,12 +746,12 @@ def customer_raise():
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">Defect Description *</label>
           <textarea name="description" rows="4" required placeholder="Describe when the issue started, symptoms, or error codes..."
-            class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30"></textarea>
+            class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30"></textarea>
         </div>
 
         <div class="flex justify-end gap-3">
           <a href="{{ url_for('customer_dashboard') }}" class="px-5 py-3 rounded-2xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50">Cancel</a>
-          <button type="submit" class="px-6 py-3 rounded-2xl bg-samsung hover:bg-samsung-dark text-white text-sm font-bold shadow-md shadow-blue-900/15 transition">
+          <button type="submit" class="px-6 py-3 rounded-2xl bg-NK hover:bg-NK-dark text-white text-sm font-bold shadow-md shadow-blue-900/15 transition">
             Submit Service Request
           </button>
         </div>
@@ -804,10 +805,10 @@ def customer_search():
         <div class="sm:col-span-5">
           <label class="block text-xs font-bold text-slate-700 mb-1.5">Incident Number</label>
           <input type="text" name="query_val" value="{{ query_val }}" placeholder="e.g. SAM-2026-1001"
-            class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+            class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
         </div>
         <div class="sm:col-span-3">
-          <button type="submit" class="w-full py-3 rounded-2xl bg-samsung hover:bg-samsung-dark text-white text-sm font-bold shadow-md shadow-blue-900/15">
+          <button type="submit" class="w-full py-3 rounded-2xl bg-NK hover:bg-NK-dark text-white text-sm font-bold shadow-md shadow-blue-900/15">
             Get Details
           </button>
         </div>
@@ -886,7 +887,7 @@ def admin_dashboard():
         <p class="text-sm text-slate-500 mt-1">Manage all customer defect requests and technician updates.</p>
       </div>
       <a href="{{ url_for('admin_raise') }}"
-         class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-samsung hover:bg-samsung-dark text-white text-sm font-bold shadow-md shadow-blue-900/15 transition">
+         class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-NK hover:bg-NK-dark text-white text-sm font-bold shadow-md shadow-blue-900/15 transition">
         <i data-lucide="plus" class="w-4 h-4"></i> Raise Incident
       </a>
     </div>
@@ -945,7 +946,7 @@ def admin_dashboard():
               <td class="py-4 px-5">
                 <div class="font-semibold text-slate-800">{{ row.customer_name }}</div>
                 <a href="{{ url_for('admin_customer_details', mobile=row.mobile_number) }}"
-                   class="text-xs font-semibold text-samsung-bright hover:underline inline-flex items-center gap-1 mt-0.5">
+                   class="text-xs font-semibold text-NK-bright hover:underline inline-flex items-center gap-1 mt-0.5">
                   {{ row.mobile_number }} <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
                 </a>
               </td>
@@ -965,7 +966,7 @@ def admin_dashboard():
                   data-remarks="{{ row.admin_remarks }}"
                   data-desc="{{ row.description }}"
                   onclick="openEditModal(this)"
-                  class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-samsung hover:text-white text-xs font-bold text-slate-700 transition">
+                  class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-NK hover:text-white text-xs font-bold text-slate-700 transition">
                   Manage
                 </button>
               </td>
@@ -1007,11 +1008,11 @@ def admin_dashboard():
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Technician / Admin Remarks</label>
             <textarea name="admin_remarks" id="m-remarks" rows="3" placeholder="Add diagnosis, warranty status, or ETA..."
-              class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30"></textarea>
+              class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30"></textarea>
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-2xl border border-slate-200 text-xs font-bold text-slate-600">Cancel</button>
-            <button type="submit" class="px-5 py-2.5 rounded-2xl bg-samsung hover:bg-samsung-dark text-white text-xs font-bold shadow-md">Save Changes</button>
+            <button type="submit" class="px-5 py-2.5 rounded-2xl bg-NK hover:bg-NK-dark text-white text-xs font-bold shadow-md">Save Changes</button>
           </div>
         </form>
       </div>
@@ -1103,22 +1104,22 @@ def admin_raise():
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Customer Name *</label>
             <input type="text" name="customer_name" required value="{{ prefill_customer.customer_name if prefill_customer else '' }}"
-              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Customer Mobile (10 digits) *</label>
             <input type="text" name="mobile_number" maxlength="10" required value="{{ prefill_mobile }}"
-              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Email (Optional)</label>
             <input type="email" name="email" value="{{ prefill_customer.email if prefill_customer else '' }}"
-              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">City (Optional)</label>
             <input type="text" name="city" value="{{ prefill_customer.city if prefill_customer else '' }}"
-              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Product Category</label>
@@ -1226,7 +1227,7 @@ def admin_search():
                   <span class="text-base font-extrabold text-slate-900">{{ row.incident_number }}</span>
                   <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ status_badge_class(row.status) }}">{{ row.status }}</span>
                 </div>
-                <a href="{{ url_for('admin_customer_details', mobile=row.mobile_number) }}" class="text-xs font-bold text-samsung-bright hover:underline">
+                <a href="{{ url_for('admin_customer_details', mobile=row.mobile_number) }}" class="text-xs font-bold text-NK-bright hover:underline">
                   {{ row.customer_name }} ({{ row.mobile_number }})
                 </a>
               </div>
@@ -1312,9 +1313,9 @@ def admin_customer_details():
           <i data-lucide="smartphone" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
           <input type="text" name="mobile_number" maxlength="10" value="{{ mobile_query }}" required
             placeholder="Enter 10-digit customer mobile number (e.g. 9876543210)"
-            class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+            class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
         </div>
-        <button type="submit" class="px-6 py-3.5 rounded-2xl bg-samsung hover:bg-samsung-dark text-white text-sm font-bold shadow-md shadow-blue-900/15">
+        <button type="submit" class="px-6 py-3.5 rounded-2xl bg-NK hover:bg-NK-dark text-white text-sm font-bold shadow-md shadow-blue-900/15">
           Get Customer Details
         </button>
       </form>
@@ -1337,28 +1338,28 @@ def admin_customer_details():
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Mobile Number (10 digits) *</label>
                 <input type="text" name="mobile_number" maxlength="10" value="{{ mobile_query }}" required
-                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Customer Full Name *</label>
                 <input type="text" name="customer_name" required placeholder="e.g. Karthik Subramanian"
-                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Email (Optional)</label>
                 <input type="email" name="email" placeholder="e.g. karthik@example.com"
-                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">City (Optional)</label>
                 <input type="text" name="city" placeholder="e.g. Chennai"
-                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-samsung-bright/30">
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-NK-bright/30">
               </div>
             </div>
 
             <div class="flex justify-end">
               <button type="submit"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-samsung hover:bg-samsung-dark text-white text-sm font-bold shadow-md shadow-blue-900/15 transition">
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-NK hover:bg-NK-dark text-white text-sm font-bold shadow-md shadow-blue-900/15 transition">
                 <i data-lucide="check" class="w-4 h-4"></i> Save &amp; Open Profile
               </button>
             </div>
@@ -1366,7 +1367,7 @@ def admin_customer_details():
         </div>
       {% else %}
         <!-- Profile Card -->
-        <div class="bg-gradient-to-br from-samsung-dark to-samsung text-white rounded-3xl p-6 sm:p-8 shadow-lg shadow-blue-900/15 mb-6">
+        <div class="bg-gradient-to-br from-NK-dark to-NK text-white rounded-3xl p-6 sm:p-8 shadow-lg shadow-blue-900/15 mb-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div class="flex items-center gap-4">
               <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl font-extrabold">
@@ -1382,7 +1383,7 @@ def admin_customer_details():
               </div>
             </div>
             <a href="{{ url_for('admin_raise', mobile=customer.mobile_number) }}"
-               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-samsung hover:bg-blue-50 text-xs font-extrabold transition shrink-0">
+               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-NK hover:bg-blue-50 text-xs font-extrabold transition shrink-0">
               <i data-lucide="plus-circle" class="w-4 h-4"></i> Raise Incident for Customer
             </a>
           </div>
